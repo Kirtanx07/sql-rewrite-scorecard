@@ -413,7 +413,11 @@ def check_rule12_avg(
             if is_word(arg_tokens, 0, "ALL"):
                 arg_tokens = arg_tokens[1:]
             unwrapped_arg = unwrap_parens(arg_tokens)
-            if not unwrapped_arg or is_nonnull_literal(unwrapped_arg, node, tables, columns):
+            if (
+                not unwrapped_arg
+                or is_nonnull_literal(unwrapped_arg, node, tables, columns)
+                or _has_nonnull_fallback_arg(unwrapped_arg, node, tables, columns)
+            ):
                 continue
             if is_null_literal(unwrapped_arg):
                 findings.append(
